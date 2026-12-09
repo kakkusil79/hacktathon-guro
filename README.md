@@ -36,8 +36,7 @@ prisma/
 prisma.config.ts       # Prisma 설정 (DB URL, seed 명령)
 src/
   app/
-    page.tsx           # DB 조회 예제 페이지 (Suspense 스트리밍)
-    api/posts/route.ts # GET/POST REST API 예제
+    page.tsx           # 메인 페이지 (현재 DB 미사용)
   lib/prisma.ts        # Prisma Client 싱글톤
   generated/prisma/    # 생성된 Prisma Client (git 제외)
 ```
