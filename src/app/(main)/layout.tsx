@@ -23,9 +23,14 @@ export default async function MainLayout({ children }: LayoutProps<"/">) {
               <b>{user.name}</b>
             </span>
             {user.role === "ADMIN" && (
-              <Link href="/admin/users" className="text-blue-100 hover:text-white hover:underline">
-                계정관리
-              </Link>
+              <>
+                <Link href="/admin/users" className="text-blue-100 hover:text-white hover:underline">
+                  계정관리
+                </Link>
+                <Link href="/admin/sample" className="text-blue-100 hover:text-white hover:underline">
+                  샘플 데이터
+                </Link>
+              </>
             )}
             <Link href="/account" className="text-blue-100 hover:text-white hover:underline">
               내 정보

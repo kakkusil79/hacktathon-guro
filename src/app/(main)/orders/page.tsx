@@ -96,6 +96,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/orders">)
                     <Link href={`/orders/${o.id}`} className="font-bold whitespace-nowrap text-blue-800 hover:underline">
                       {o.poNo}
                     </Link>
+                    {o.isSample && <span className="badge ml-1 border border-gray-300 bg-white text-[10px] font-semibold text-gray-500">샘플</span>}
                   </td>
                   <td className="whitespace-nowrap">{fmtDate(o.poDate)}</td>
                   <td>

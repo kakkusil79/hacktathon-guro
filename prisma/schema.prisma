@@ -63,7 +63,8 @@ model Buyer {
 
 model Order {
   id     Int         @id @default(autoincrement())
-  status OrderStatus @default(PO_RECEIVED)
+  status   OrderStatus @default(PO_RECEIVED)
+  isSample Boolean     @default(false) // 관리자 메뉴에서 만든 샘플 데이터
 
   // --- 바이어 PO ---
   poNo          String
