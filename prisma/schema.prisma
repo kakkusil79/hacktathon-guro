@@ -1,4 +1,4 @@
-// Prisma schema: https://pris.ly/d/prisma-schema
+// 무역부 통합관리 — 데이터 모델
 // 모델을 수정한 뒤 `npm run db:migrate` 를 실행하세요.
 
 generator client {
@@ -7,25 +7,159 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
 }
 
-// 예제 모델 — 필요에 맞게 수정/삭제하세요.
+enum Dept {
+  SEOUL // 서울 무역부 (바이어 영업)
+  CHEONGJU // 청주 무역부 (수출 총괄)
+}
+
+enum Role {
+  ADMIN
+  MEMBER
+}
+
+// 오더 진행 단계 (PO 접수 → 입금 완료)
+enum OrderStatus {
+  PO_RECEIVED // PO 접수
+  PI_ISSUED // PI 발행 (납기 협의 완료)
+  IN_PRODUCTION // 생산 등록/진행
+  PRODUCED // 생산 완료
+  SHIPPED // 선적/출고 완료
+  CLOSED // 종결 (입금 완료)
+  CANCELLED // 취소
+}
+
+enum PaymentKind {
+  ADVANCE // 선수금
+  BALANCE // 잔금
+  OTHER // 기타
+}
+
 model User {
+  id           Int       @id @default(autoincrement())
+  loginId      String    @unique
+  passwordHash String
+  name         String
+  dept         Dept
+  role         Role      @default(MEMBER)
+  active       Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  orders       Order[]   @relation("SalesRep")
+  comments     Comment[]
+}
+
+model Buyer {
   id        Int      @id @default(autoincrement())
-  email     String   @unique
-  name      String?
-  posts     Post[]
+  name      String   @unique
+  country   String
+  contact   String?
+  email     String?
+  address   String?
+  orders    Order[]
   createdAt DateTime @default(now())
 }
 
-model Post {
-  id        Int      @id @default(autoincrement())
-  title     String
-  content   String?
-  published Boolean  @default(false)
-  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
-  authorId  Int
+model Order {
+  id     Int         @id @default(autoincrement())
+  status OrderStatus @default(PO_RECEIVED)
+
+  // --- 바이어 PO ---
+  poNo          String
+  poDate        DateTime
+  buyer         Buyer     @relation(fields: [buyerId], references: [id])
+  buyerId       Int
+  salesRep      User      @relation("SalesRep", fields: [salesRepId], references: [id])
+  salesRepId    Int
+  currency      String    @default("USD")
+  paymentTerms  String // 결제조건 (예: T/T 30% advance, 70% before shipment)
+  incoterms     String // 선적조건 (예: FOB Busan)
+  requestedEta  DateTime? // 바이어 요청 납기
+  requirements  String? // 기타 요구사항
+  items         OrderItem[]
+
+  // --- PI (서울 발행) ---
+  piNo          String?   @unique
+  piDate        DateTime?
+  confirmedDate DateTime? // 청주와 협의한 확정 납기(선적 예정일)
+
+  // --- 생산 (청주: 생산관리 ERP 등록) ---
+  productionNo    String? // 생산관리 ERP 등록번호
+  productionRegAt DateTime?
+  productionDueAt DateTime? // 생산 완료 예정일
+  producedAt      DateTime? // 생산 완료일
+
+  shipment Shipment?
+  payments Payment[]
+  comments Comment[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@unique([buyerId, poNo])
+  @@index([status])
+}
+
+model OrderItem {
+  id          Int     @id @default(autoincrement())
+  order       Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId     Int
+  productName String
+  spec        String?
+  quantity    Int
+  unit        String  @default("PCS")
+  unitPrice   Decimal @db.Decimal(14, 2)
+}
+
+// 출고 / 선적 (청주)
+model Shipment {
+  id            Int       @id @default(autoincrement())
+  order         Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId       Int       @unique
+  forwarder     String? // 포워더
+  vessel        String? // 선명/항차 또는 편명
+  portLoading   String? // 선적항
+  portDischarge String? // 도착항
+  releaseDate   DateTime? // 출고일
+  etd           DateTime?
+  eta           DateTime?
+  blNo          String?
+  invoiceNo     String?
+
+  // 서류 체크리스트
+  docInvoice      Boolean @default(false) // 상업송장
+  docPackingList  Boolean @default(false) // 패킹리스트
+  docExportDecl   Boolean @default(false) // 수출신고필증
+  docOrigin       Boolean @default(false) // 원산지증명서
+  docChamber      Boolean @default(false) // 상공회의소 등록/인증
+  docBL           Boolean @default(false) // B/L
+
+  memo      String?
+  updatedAt DateTime @updatedAt
+}
+
+// 입금 (청주 관리) — 오더별 입금 예정/실적
+model Payment {
+  id         Int         @id @default(autoincrement())
+  order      Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId    Int
+  kind       PaymentKind
+  amount     Decimal     @db.Decimal(14, 2) // 청구(예정) 금액
+  dueDate    DateTime // 입금 기한
+  paidAmount Decimal     @default(0) @db.Decimal(14, 2)
+  paidDate   DateTime?
+  memo       String?
+  createdAt  DateTime    @default(now())
+}
+
+// 오더별 서울-청주 소통 (메일/전화 대체)
+model Comment {
+  id        Int      @id @default(autoincrement())
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId   Int
+  author    User     @relation(fields: [authorId], references: [id])
+  authorId  Int
+  body      String
+  createdAt DateTime @default(now())
 }
