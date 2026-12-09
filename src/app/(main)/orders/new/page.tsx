@@ -22,7 +22,6 @@ export default async function NewOrderPage() {
       <PageTitle
         title="신규 PO 등록"
         desc="바이어로부터 받은 PO 내용을 입력하면 청주 무역부에 바로 공유됩니다."
-        color="#1e40af"
         actions={<Link href="/orders" className="btn-outline">목록으로</Link>}
       />
       <POForm

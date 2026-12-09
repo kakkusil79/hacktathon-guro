@@ -24,7 +24,6 @@ export default async function EditOrderPage({ params }: PageProps<"/orders/[id]/
     <div>
       <PageTitle
         title={`PO 수정 · ${order.poNo}`}
-        color="#1e40af"
         actions={<Link href={`/orders/${id}`} className="btn-outline">취소</Link>}
       />
       <POForm

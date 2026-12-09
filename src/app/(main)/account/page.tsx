@@ -8,7 +8,7 @@ export default async function AccountPage() {
   const me = await requireUser();
   return (
     <div className="max-w-lg">
-      <PageTitle title="내 정보" color="#0f2a4a" />
+      <PageTitle title="내 정보" />
       <section className="card mb-5 p-4 text-sm">
         <p><b>아이디</b> {me.loginId}</p>
         <p><b>이름</b> {me.name}</p>

@@ -49,7 +49,6 @@ export default async function OrdersPage({ searchParams }: PageProps<"/orders">)
       <PageTitle
         title="오더현황"
         desc="바이어 PO 접수부터 입금 종결까지 전체 오더"
-        color="#1e40af"
         actions={
           <Link href="/orders/new" className="btn-primary px-5 py-2 text-base">
             + 신규 PO 등록
@@ -93,7 +92,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/orders">)
                     <StatusBadge status={o.status} />
                   </td>
                   <td>
-                    <Link href={`/orders/${o.id}`} className="font-bold whitespace-nowrap text-blue-800 hover:underline">
+                    <Link href={`/orders/${o.id}`} className="font-bold whitespace-nowrap text-brand hover:underline">
                       {o.poNo}
                     </Link>
                     {o.isSample && <span className="badge ml-1 border border-gray-300 bg-white text-[10px] font-semibold text-gray-500">샘플</span>}

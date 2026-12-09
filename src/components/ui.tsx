@@ -11,17 +11,15 @@ export function StatusBadge({ status }: { status: OrderStatus }) {
 export function PageTitle({
   title,
   desc,
-  color,
   actions,
 }: {
   title: string;
   desc?: string;
-  color: string;
   actions?: ReactNode;
 }) {
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-      <div className="border-l-[6px] pl-3" style={{ borderColor: color }}>
+      <div className="border-l-[6px] border-brand pl-3">
         <h1 className="text-2xl font-extrabold text-gray-900">{title}</h1>
         {desc && <p className="mt-0.5 text-sm text-gray-600">{desc}</p>}
       </div>
@@ -35,19 +33,20 @@ export function StatCard({
   label,
   value,
   sub,
-  color,
+  alert,
   href,
 }: {
   label: string;
   value: ReactNode;
   sub?: ReactNode;
-  color: string;
+  /** 지연·연체 등 주의가 필요한 건이 있을 때 숫자만 빨간색으로 */
+  alert?: boolean;
   href?: string;
 }) {
   const body = (
-    <div className="card h-full border-t-4 p-4 transition-shadow hover:shadow-md" style={{ borderTopColor: color }}>
+    <div className="card h-full border-t-4 border-t-brand p-4 transition-shadow hover:shadow-md">
       <p className="text-sm font-bold text-gray-600">{label}</p>
-      <p className="mt-1 text-3xl font-extrabold tabular-nums" style={{ color }}>
+      <p className={`mt-1 text-3xl font-extrabold tabular-nums ${alert ? "text-red-700" : "text-brand"}`}>
         {value}
       </p>
       {sub && <p className="mt-1 text-xs text-gray-500">{sub}</p>}

@@ -44,7 +44,7 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/payment
 
   return (
     <div>
-      <PageTitle title="입금현황" desc="선수금 · 잔금 입금 확인 및 연체 관리 (청주 무역부)" color="#991b1b" />
+      <PageTitle title="입금현황" desc="선수금 · 잔금 입금 확인 및 연체 관리 (청주 무역부)" />
 
       <div className="card mb-5 overflow-x-auto">
         <table className="table">
@@ -113,7 +113,7 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/payment
                   <td><span className={`badge ${PAYMENT_STATE_BADGE[r.state]}`}>{PAYMENT_STATE_LABEL[r.state]}</span></td>
                   <td className="font-semibold">{PAYMENT_KIND_LABEL[r.kind]}</td>
                   <td>
-                    <Link href={`/orders/${r.orderId}`} className="font-bold text-blue-800 hover:underline">{r.order.poNo}</Link>
+                    <Link href={`/orders/${r.orderId}`} className="font-bold text-brand hover:underline">{r.order.poNo}</Link>
                   </td>
                   <td>{r.order.buyer.name}</td>
                   <td><StatusBadge status={r.order.status} /></td>

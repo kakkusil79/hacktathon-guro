@@ -47,14 +47,14 @@ export default async function DashboardPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageTitle title="대시보드" desc={`${fmtDate(t)} 기준 업무 현황`} color="#334155" />
+      <PageTitle title="대시보드" desc={`${fmtDate(t)} 기준 업무 현황`} />
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
-        <StatCard label="진행중 오더" value={active} sub="PO 접수 ~ 출고" color="#1e40af" href="/orders?status=active" />
-        <StatCard label="PI 미발행" value={count("PO_RECEIVED")} sub="서울 PI 발행 대기" color="#475569" href="/orders?status=PO_RECEIVED" />
-        <StatCard label="생산 지연" value={delayed} sub="완료 예정일 경과" color="#166534" href="/production?f=delayed" />
-        <StatCard label="출고 대기" value={count("PRODUCED")} sub="생산완료 · 미출고" color="#c2410c" href="/shipping?f=ready" />
-        <StatCard label="입금 연체" value={overdueCount} sub={`미수금 ${outstandingText}`} color="#991b1b" href="/payments?f=overdue" />
+        <StatCard label="진행중 오더" value={active} sub="PO 접수 ~ 출고" href="/orders?status=active" />
+        <StatCard label="PI 미발행" value={count("PO_RECEIVED")} sub="서울 PI 발행 대기" href="/orders?status=PO_RECEIVED" />
+        <StatCard label="생산 지연" value={delayed} sub="완료 예정일 경과" alert={delayed > 0} href="/production?f=delayed" />
+        <StatCard label="출고 대기" value={count("PRODUCED")} sub="생산완료 · 미출고" href="/shipping?f=ready" />
+        <StatCard label="입금 연체" value={overdueCount} alert={overdueCount > 0} sub={`미수금 ${outstandingText}`} href="/payments?f=overdue" />
       </div>
 
       {/* 진행 단계별 건수 */}
@@ -78,7 +78,7 @@ export default async function DashboardPage() {
         <section className="card">
           <div className="card-head">
             <h2 className="card-title">납기 임박 (14일 이내 · 미출고)</h2>
-            <Link href="/production" className="text-sm font-semibold text-blue-800 hover:underline">
+            <Link href="/production" className="text-sm font-semibold text-brand hover:underline">
               생산현황 →
             </Link>
           </div>
@@ -98,7 +98,7 @@ export default async function DashboardPage() {
                 {dueSoon.map((o) => (
                   <tr key={o.id}>
                     <td>
-                      <Link href={`/orders/${o.id}`} className="font-bold text-blue-800 hover:underline">
+                      <Link href={`/orders/${o.id}`} className="font-bold text-brand hover:underline">
                         {o.poNo}
                       </Link>
                     </td>
@@ -135,7 +135,7 @@ export default async function DashboardPage() {
                       <span>{fmtDateTime(c.createdAt)}</span>
                     </div>
                     <p className="mt-0.5 line-clamp-1 text-sm">
-                      <b className={c.author.dept === "SEOUL" ? "text-blue-800" : "text-green-800"}>
+                      <b className={c.author.dept === "SEOUL" ? "text-brand" : "text-gray-700"}>
                         [{DEPT_LABEL[c.author.dept].slice(0, 2)}] {c.author.name}
                       </b>{" "}
                       {c.body}

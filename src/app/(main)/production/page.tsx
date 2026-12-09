@@ -29,13 +29,13 @@ export default async function ProductionPage({ searchParams }: PageProps<"/produ
 
   return (
     <div>
-      <PageTitle title="생산현황" desc="PI 발행 후 생산관리 ERP 등록 · 생산 완료까지 (청주 무역부)" color="#166534" />
+      <PageTitle title="생산현황" desc="PI 발행 후 생산관리 ERP 등록 · 생산 완료까지 (청주 무역부)" />
 
       <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard label="생산 등록 대기" value={groups.waiting.length} sub="PI 발행 · 미등록" color="#475569" href="/production?f=waiting" />
-        <StatCard label="생산중" value={groups.inprod.length} color="#166534" href="/production?f=inprod" />
-        <StatCard label="생산 지연" value={groups.delayed.length} sub="완료 예정일 경과" color="#b91c1c" href="/production?f=delayed" />
-        <StatCard label="생산완료 · 출고대기" value={groups.done.length} color="#0f766e" href="/production?f=done" />
+        <StatCard label="생산 등록 대기" value={groups.waiting.length} sub="PI 발행 · 미등록" href="/production?f=waiting" />
+        <StatCard label="생산중" value={groups.inprod.length} href="/production?f=inprod" />
+        <StatCard label="생산 지연" value={groups.delayed.length} alert={groups.delayed.length > 0} sub="완료 예정일 경과" href="/production?f=delayed" />
+        <StatCard label="생산완료 · 출고대기" value={groups.done.length} href="/production?f=done" />
       </div>
 
       <div className="mb-3">
@@ -78,7 +78,7 @@ export default async function ProductionPage({ searchParams }: PageProps<"/produ
                     {isDelayed(o) && <span className="badge ml-1 bg-red-700 text-white">지연</span>}
                   </td>
                   <td>
-                    <Link href={`/orders/${o.id}`} className="font-bold text-blue-800 hover:underline">{o.poNo}</Link>
+                    <Link href={`/orders/${o.id}`} className="font-bold text-brand hover:underline">{o.poNo}</Link>
                   </td>
                   <td>{o.buyer.name}</td>
                   <td className="max-w-[200px] truncate">

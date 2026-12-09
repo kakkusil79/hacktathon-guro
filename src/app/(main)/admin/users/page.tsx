@@ -12,7 +12,7 @@ export default async function UsersPage() {
 
   return (
     <div className="flex flex-col gap-5">
-      <PageTitle title="계정 관리" desc="직원 계정 발급 · 비활성화 · 비밀번호 초기화 (관리자 전용)" color="#0f2a4a" />
+      <PageTitle title="계정 관리" desc="직원 계정 발급 · 비활성화 · 비밀번호 초기화 (관리자 전용)" />
 
       <section className="card">
         <div className="card-head"><h2 className="card-title">신규 계정</h2></div>

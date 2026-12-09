@@ -3,32 +3,32 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-// 주요 탭: 굵고 큰 글자, 탭마다 고유 색상
+// 주요 탭: 굵고 큰 글자, 메인 컬러 한 가지로 통일
 const TABS = [
-  { href: "/", label: "대시보드", color: "#334155", match: (p: string) => p === "/" },
-  { href: "/orders", label: "오더현황", color: "#1e40af", match: (p: string) => p.startsWith("/orders") },
-  { href: "/production", label: "생산현황", color: "#166534", match: (p: string) => p.startsWith("/production") },
-  { href: "/shipping", label: "출고·선적", color: "#c2410c", match: (p: string) => p.startsWith("/shipping") },
-  { href: "/payments", label: "입금현황", color: "#991b1b", match: (p: string) => p.startsWith("/payments") },
+  { href: "/", label: "대시보드", match: (p: string) => p === "/" },
+  { href: "/orders", label: "오더현황", match: (p: string) => p.startsWith("/orders") },
+  { href: "/production", label: "생산현황", match: (p: string) => p.startsWith("/production") },
+  { href: "/shipping", label: "출고·선적", match: (p: string) => p.startsWith("/shipping") },
+  { href: "/payments", label: "입금현황", match: (p: string) => p.startsWith("/payments") },
 ];
 
 export function MainTabs() {
   const pathname = usePathname();
   return (
-    <nav className="no-print border-b-4 border-brand bg-white">
-      <ul className="mx-auto flex max-w-[1400px] gap-1 overflow-x-auto px-4 pt-3">
+    <nav className="no-print border-b-[3px] border-brand bg-white">
+      <ul className="mx-auto flex max-w-[1400px] gap-1.5 overflow-x-auto px-4 pt-3">
         {TABS.map((t) => {
           const active = t.match(pathname);
           return (
             <li key={t.href}>
               <Link
                 href={t.href}
-                className="block rounded-t-md border-x border-t-4 px-6 py-3 text-lg font-extrabold whitespace-nowrap transition-colors"
-                style={
+                aria-current={active ? "page" : undefined}
+                className={`block rounded-t-lg px-7 py-3 text-lg font-extrabold whitespace-nowrap transition-colors ${
                   active
-                    ? { background: t.color, borderColor: t.color, color: "#fff" }
-                    : { borderColor: t.color, borderLeftColor: "#d1d5db", borderRightColor: "#d1d5db", color: t.color }
-                }
+                    ? "bg-brand text-white"
+                    : "text-brand hover:bg-brand-50"
+                }`}
               >
                 {t.label}
               </Link>

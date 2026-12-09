@@ -67,7 +67,7 @@ export default async function OrderDetailPage({ params }: PageProps<"/orders/[id
     <div>
       {/* 제목 */}
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
-        <div className="border-l-[6px] border-blue-800 pl-3">
+        <div className="border-l-[6px] border-brand pl-3">
           <p className="text-sm font-semibold text-gray-500">
             <Link href="/orders" className="hover:underline">오더현황</Link> › 오더 상세
           </p>
@@ -102,7 +102,7 @@ export default async function OrderDetailPage({ params }: PageProps<"/orders/[id
               <li
                 key={s}
                 className={`border-r border-gray-200 px-3 py-2.5 text-center text-sm font-bold last:border-r-0 ${
-                  i === stepIdx ? "bg-blue-800 text-white" : done ? "bg-blue-50 text-blue-900" : "text-gray-400"
+                  i === stepIdx ? "bg-brand text-white" : done ? "bg-brand-50 text-brand" : "text-gray-400"
                 }`}
               >
                 {i + 1}. {STATUS_LABEL[s]}
@@ -343,10 +343,10 @@ export default async function OrderDetailPage({ params }: PageProps<"/orders/[id
             {order.comments.map((c) => (
               <li
                 key={c.id}
-                className={`rounded border-l-4 bg-gray-50 px-3 py-2 ${c.author.dept === "SEOUL" ? "border-blue-800" : "border-green-800"}`}
+                className={`rounded border-l-4 bg-gray-50 px-3 py-2 ${c.author.dept === "SEOUL" ? "border-brand" : "border-gray-400"}`}
               >
                 <div className="flex justify-between gap-2 text-xs">
-                  <b className={c.author.dept === "SEOUL" ? "text-blue-800" : "text-green-800"}>
+                  <b className={c.author.dept === "SEOUL" ? "text-brand" : "text-gray-700"}>
                     {c.author.name} · {DEPT_LABEL[c.author.dept]}
                   </b>
                   <span className="text-gray-500">{fmtDateTime(c.createdAt)}</span>
@@ -385,7 +385,7 @@ function Section({
           {no}. {title}
           {done && <span className="ml-2 text-sm text-green-800">✔ 완료</span>}
         </h2>
-        <span className={`badge ${dept === "SEOUL" ? "bg-blue-800 text-white" : "bg-green-800 text-white"}`}>
+        <span className={`badge ${dept === "SEOUL" ? "bg-brand text-white" : "border border-brand bg-white text-brand"}`}>
           {DEPT_LABEL[dept]}
         </span>
       </div>

@@ -20,7 +20,6 @@ export default async function SampleDataPage() {
       <PageTitle
         title="샘플 데이터"
         desc="화면 확인·시연용 데모 오더를 만들거나 지웁니다. (관리자 전용)"
-        color="#0f2a4a"
         actions={<Link href="/admin/users" className="btn-outline">계정 관리</Link>}
       />
 
@@ -28,7 +27,7 @@ export default async function SampleDataPage() {
         <div className="grid grid-cols-2 divide-x divide-gray-200 text-center">
           <div className="p-4">
             <p className="text-sm font-bold text-gray-600">샘플 오더</p>
-            <p className="text-3xl font-extrabold text-blue-800">{sample}</p>
+            <p className="text-3xl font-extrabold text-brand">{sample}</p>
           </div>
           <div className="p-4">
             <p className="text-sm font-bold text-gray-600">실제 오더</p>

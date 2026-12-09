@@ -1,10 +1,11 @@
 @import "tailwindcss";
 
-/* TradeLink — 회사 업무 시스템 톤: 네이비 / 화이트 / 그레이 */
+/* TradeLink — 단일 메인 컬러(슬레이트 네이비) + 화이트 / 그레이 */
 @theme {
-  --color-brand: #0f2a4a; /* 헤더 네이비 */
-  --color-brand-600: #1d4073;
-  --color-page: #eef1f5;
+  --color-brand: #1e3a5f; /* 메인 컬러: 헤더·탭·제목·링크 */
+  --color-brand-600: #2c5282; /* hover */
+  --color-brand-50: #eef3f9; /* 옅은 배경 */
+  --color-page: #f3f5f8;
   --font-sans: "Pretendard", "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", system-ui, sans-serif;
 }
 
@@ -53,7 +54,7 @@ body {
     @apply border-b border-gray-200 px-3 py-2 align-middle;
   }
   .table tbody tr:hover {
-    @apply bg-blue-50/60;
+    @apply bg-brand-50;
   }
   .badge {
     @apply inline-block rounded px-2 py-0.5 text-xs font-bold whitespace-nowrap;

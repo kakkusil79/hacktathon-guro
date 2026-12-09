@@ -29,12 +29,12 @@ export default async function ShippingPage({ searchParams }: PageProps<"/shippin
 
   return (
     <div>
-      <PageTitle title="출고 · 선적" desc="생산 완료 후 출고 · 선적 · 수출 서류 진행 (청주 무역부)" color="#c2410c" />
+      <PageTitle title="출고 · 선적" desc="생산 완료 후 출고 · 선적 · 수출 서류 진행 (청주 무역부)" />
 
       <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-3">
-        <StatCard label="출고 대기" value={groups.ready.length} sub="생산완료 · 미출고" color="#c2410c" href="/shipping?f=ready" />
-        <StatCard label="출고 완료" value={groups.shipped.length} color="#334155" href="/shipping?f=shipped" />
-        <StatCard label="서류 미완료" value={groups.docs.length} sub="6종 서류 중 미체크 항목 있음" color="#991b1b" href="/shipping?f=docs" />
+        <StatCard label="출고 대기" value={groups.ready.length} sub="생산완료 · 미출고" href="/shipping?f=ready" />
+        <StatCard label="출고 완료" value={groups.shipped.length} href="/shipping?f=shipped" />
+        <StatCard label="서류 미완료" value={groups.docs.length} alert={groups.docs.length > 0} sub="6종 서류 중 미체크 항목 있음" href="/shipping?f=docs" />
       </div>
 
       <div className="mb-3">
@@ -77,7 +77,7 @@ export default async function ShippingPage({ searchParams }: PageProps<"/shippin
                   <tr key={o.id}>
                     <td><StatusBadge status={o.status} /></td>
                     <td>
-                      <Link href={`/orders/${o.id}`} className="font-bold text-blue-800 hover:underline">{o.poNo}</Link>
+                      <Link href={`/orders/${o.id}`} className="font-bold text-brand hover:underline">{o.poNo}</Link>
                     </td>
                     <td>{o.buyer.name}</td>
                     <td className="text-right tabular-nums">{fmtNum(orderQty(o.items))}</td>
