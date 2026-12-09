@@ -43,9 +43,11 @@ npm run dev                      # http://localhost:3000
 
 ## 배포 (Vercel)
 
-1. Postgres DB 생성 — Vercel 프로젝트 → Storage → **Neon** (또는 Prisma Postgres) 연결
+1. Postgres DB 준비 — 현재 Supabase 사용 (Neon 등 다른 Postgres 도 가능)
 2. Vercel 환경변수 등록
-   - `DATABASE_URL` : Postgres 연결 주소
+   - `DATABASE_URL` : Postgres 연결 주소. Supabase 는 **Session pooler** 주소 뒤에
+     `?sslmode=require&schema=tradelink` 를 붙입니다. (`schema` 를 지정하면 같은 DB 를 쓰는
+     다른 앱과 섞이지 않도록 TradeLink 테이블이 별도 스키마에 만들어집니다)
    - `AUTH_SECRET` : 32자 이상 랜덤 문자열 (`node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`)
 3. 재배포 — `vercel-build` 스크립트가 마이그레이션(`prisma migrate deploy`)까지 자동 실행
 4. 배포 주소의 `/setup` 에서 관리자 계정 생성 (운영 DB에는 `db:seed` 를 실행하지 마세요)
